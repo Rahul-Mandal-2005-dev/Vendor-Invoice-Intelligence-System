@@ -1,108 +1,148 @@
-Vendor Invoice Intelligence System
-Freight Cost Prediction & Invoice Risk Flagging
+# Vendor Invoice Intelligence System  
+**Freight Cost Prediction & Invoice Risk Flagging**
 
-Streamlit App
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/)
 
-🚀 Live Demo: Explore the deployed application live here:
-🔗 https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/
+> 🚀 **Live Demo:** Explore the deployed application live here:  
+> 🔗 **[https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/](https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/)**
 
-📌 Table of Contents
-Project Overview
-Live Demo
-Business Objectives
-Data Sources
-Exploratory Data Analysis
-Models Used
-Evaluation Metrics
-Application
-Project Structure
-How to Run This Project
-Author & Contact
-📌 Project Overview
-This project implements an end-to-end machine learning system designed to support finance teams by:
+## 📌 Table of Contents
+- <a href="#project-overview">Project Overview</a>
+- <a href="#live-demo">Live Demo</a>
+- <a href="#business-objectives">Business Objectives</a>
+- <a href="#data-sources">Data Sources</a>
+- <a href="#eda">Exploratory Data Analysis</a>
+- <a href="#models-used">Models Used</a>
+- <a href="#metrics">Evaluation Metrics</a>
+- <a href="#application">Application</a>
+- <a href="#project-structure">Project Structure</a>
+- <a href="#how-to-run-this-project">How to Run This Project</a>
+- <a href="#author--contact">Author & Contact</a>
+---
 
-Predicting expected freight cost for vendor invoices.
-Flagging high-risk invoices that require manual review due to abnormal cost, freight, or operational patterns.
-🌐 Live Demo
-The interactive application is live and accessible in the cloud:
-👉 Launch Vendor Invoice Intelligence Portal
+<h2><a class="anchor" id="project-overview"></a>📌 Project Overview</h2>
 
-🎯 Business Objectives
-1. Freight Cost Prediction (Regression)
-Objective:
+This project implements an **end-to-end machine learning system** designed to support finance teams by:
+
+1. **Predicting expected freight cost** for vendor invoices.
+2. **Flagging high-risk invoices** that require manual review due to abnormal cost, freight, or operational patterns.
+
+---
+
+<h2><a class="anchor" id="live-demo"></a>🌐 Live Demo</h2>
+
+The interactive application is live and accessible in the cloud:  
+👉 **[Launch Vendor Invoice Intelligence Portal](https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/)**
+
+---
+
+<h2><a class="anchor" id="business-objectives"></a>🎯 Business Objectives</h2>
+
+### 1. Freight Cost Prediction (Regression)
+
+**Objective:**  
 Predict the expected freight cost for a vendor invoice using quantity, invoice value, and historical behavior.
 
-Why it matters:
+**Why it matters:**
+- Freight is a non-trivial component of landed cost.
+- Poor freight estimation impacts margin analysis and budgeting.
+- Early prediction improves procurement planning and vendor negotiation.
 
-Freight is a non-trivial component of landed cost.
-Poor freight estimation impacts margin analysis and budgeting.
-Early prediction improves procurement planning and vendor negotiation.
+![](images/freight_prediction.png)
+---
 
-2. Invoice Risk Flagging (Classification)
-Objective:
+### 2. Invoice Risk Flagging (Classification)
+
+**Objective:**  
 Predict whether a vendor invoice should be flagged for manual approval due to abnormal cost, freight, or delivery patterns.
 
-Why it matters:
+**Why it matters:**
+- Manual invoice review does not scale.
+- Financial leakage often occurs in large or complex invoices.
+- Early risk detection improves audit efficiency and operational control.
 
-Manual invoice review does not scale.
-Financial leakage often occurs in large or complex invoices.
-Early risk detection improves audit efficiency and operational control.
+![](images/flag_invoice_prediction.png)
+---
 
-📂 Data Sources
-⚠️ Note: The dataset (inventory.db) is too large to host on GitHub. You can download it from Google Drive:
+<h2><a class="anchor" id="data-sources"></a>📂 Data Sources</h2>
 
-📁 Download Dataset from Google Drive
+> ⚠️ **Note:** The dataset (`inventory.db`) is too large to host on GitHub. You can download it from Google Drive:
+>
+> 📁 **[Download Dataset from Google Drive](https://drive.google.com/drive/folders/1w4Ed0bZP2zINcr58iv_MnEI6yOLulcTs?usp=sharing)**
+>
+> After downloading, place the file at `data/inventory.db` before running the project.
 
-After downloading, place the file at data/inventory.db before running the project.
+Data is stored in a relational SQLite database (`inventory.db`) with the following tables:
 
-Data is stored in a relational SQLite database (inventory.db) with the following tables:
+- `vendor_invoice` – Invoice-level financial and timing data  
+- `purchases` – Item-level purchase details  
+- `purchase_prices` – Reference purchase prices  
+- `begin_inventory`, `end_inventory` – Inventory snapshots  
 
-vendor_invoice – Invoice-level financial and timing data
-purchases – Item-level purchase details
-purchase_prices – Reference purchase prices
-begin_inventory, end_inventory – Inventory snapshots
-SQL aggregation is used to generate invoice-level features.
+SQL aggregation is used to generate **invoice-level features**.
 
-📊 Exploratory Data Analysis (EDA)
-EDA focuses on business-driven questions, such as:
+---
 
-Do flagged invoices have higher financial exposure?
-Does freight scale linearly with quantity?
-Does freight cost depend on quantity?
+<h2><a class="anchor" id="eda"></a>📊 Exploratory Data Analysis (EDA)</h2>
+
+EDA focuses on **business-driven questions**, such as:
+
+- Do flagged invoices have higher financial exposure?
+- Does freight scale linearly with quantity?
+- Does freight cost depend on quantity?
+
 Statistical tests (t-tests) are used to confirm that flagged invoices differ meaningfully from normal invoices.
 
-🤖 Models Used
-Regression (Freight Prediction)
-Linear Regression (baseline)
-Decision Tree Regressor
-Random Forest Regressor (final model)
-Classification (Invoice Flagging)
-Logistic Regression (baseline)
-Decision Tree Classifier
-Random Forest Classifier (final model with GridSearchCV)
-Hyperparameter tuning is performed using GridSearchCV with F1-score to handle class imbalance.
+---
 
-📈 Evaluation Metrics
-Freight Prediction
-MAE
-RMSE
-R² Score
-Invoice Flagging
-Accuracy
-Precision, Recall, F1-score
-Classification report
-Feature importance analysis
-🖥 End-to-End Application
-A Streamlit application demonstrates the complete pipeline:
+<h2><a class="anchor" id="models-used"></a>🤖 Models Used</h2>
 
-Input invoice details
-Predict expected freight
-Flag invoices in real time
-Provide human-readable explanations
-🔗 Live Application: https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/
-Open in Streamlit
+### Regression (Freight Prediction)
+- Linear Regression (baseline)
+- Decision Tree Regressor
+- Random Forest Regressor (final model)
 
-📁 Project Structure
+### Classification (Invoice Flagging)
+- Logistic Regression (baseline)
+- Decision Tree Classifier
+- Random Forest Classifier (final model with GridSearchCV)
+
+Hyperparameter tuning is performed using **GridSearchCV** with F1-score to handle class imbalance.
+
+---
+
+<h2><a class="anchor" id="metrics"></a>📈 Evaluation Metrics</h2>
+
+### Freight Prediction
+- MAE
+- RMSE
+- R² Score
+
+### Invoice Flagging
+- Accuracy
+- Precision, Recall, F1-score
+- Classification report
+- Feature importance analysis
+
+---
+
+<h2><a class="anchor" id="application"></a>🖥 End-to-End Application</h2>
+
+A **Streamlit application** demonstrates the complete pipeline:
+
+- Input invoice details
+- Predict expected freight
+- Flag invoices in real time
+- Provide human-readable explanations
+
+🔗 **Live Application:** [https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/](https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/)  
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vendor-invoice-intelligence-system-rrbbsikfmqmva5dmtpsuax.streamlit.app/)
+
+---
+
+<h2><a class="anchor" id="project-structure"></a>📁 Project Structure</h2>
+
+```bash
 inventory-invoice-analytics/
 │
 ├── data/
@@ -135,21 +175,39 @@ inventory-invoice-analytics/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-How to Run This Project
-Clone the repository:
+```
+
+---
+
+<h2><a class="anchor" id="how-to-run-this-project"></a>How to Run This Project</h2>
+
+1. **Clone the repository:**
+```bash
 git clone https://github.com/yogant18/Vendor-Invoice-Intelligence-System.git
 cd Vendor-Invoice-Intelligence-System
-Install dependencies:
+```
+
+2. **Install dependencies:**
+```bash
 pip install -r requirements.txt
-Download dataset:
-Download the dataset from Google Drive and place it at data/inventory.db.
+```
 
-Train and Save Best Fit Models (Optional if pre-trained models exist):
+3. **Download dataset:**  
+Download the dataset from [Google Drive](https://drive.google.com/drive/folders/1w4Ed0bZP2zINcr58iv_MnEI6yOLulcTs?usp=sharing) and place it at `data/inventory.db`.
 
+4. **Train and Save Best Fit Models (Optional if pre-trained models exist):**
+```bash
 python freight_cost_prediction/train.py
 python invoice_flagging/train.py
-Test Models:
+```
+
+5. **Test Models:**
+```bash
 python inference/predict_freight.py
 python inference/predict_invoice_flag.py
-Launch Application:
+``` 
+
+6. **Launch Application:**
+```bash
 streamlit run app.py
+```
